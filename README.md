@@ -10,6 +10,17 @@ Early. Nothing is built in code yet. See [PROGRESS.md](PROGRESS.md) for the curr
 
 - Website (Framer): https://framer.com/projects/D9ataMpNpt0r4GHgS7aV
 
+## Run the website locally
+
+The site is designed in Framer. A hidden test copy is published at https://nice-feature-000490.framer.app (served with `X-Robots-Tag: noindex`). To run a local copy:
+
+```powershell
+python tools\mirror_site.py
+python tools\serve_local.py 8080
+```
+
+Then open http://localhost:8080 (it redirects to `/home-option-b`, the chosen Home layout). Both scripts use only the Python standard library. Re-run `mirror_site.py` after re-publishing in Framer to refresh the copy. The downloaded files live in `site-local/`, which git ignores.
+
 ## Planned stack
 
 - Website: Framer

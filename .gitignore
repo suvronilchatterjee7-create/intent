@@ -27,6 +27,9 @@ chroma_db/
 models/
 data/raw/
 
+# Local copy of the published Framer site (regenerate with tools/mirror_site.py)
+site-local/
+
 # Editors and OS
 .vscode/
 .idea/

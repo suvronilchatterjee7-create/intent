@@ -99,6 +99,16 @@
 - To keep the demo panel from moving when results appear, the hero is now top-aligned instead of vertically centred.
 - The phone view isn't in the video: the scripted phone switch didn't land at the top of the page, so I cut it.
 
+### Local copy on localhost (2026-12-01)
+- With your approval, the site is published to a hidden Framer test link: https://nice-feature-000490.framer.app (version 4e358c0dc).
+  - Every page is marked no-index, and the server sends `X-Robots-Tag: noindex`, so search engines won't list it. It's still reachable by anyone with the link.
+  - It shows Framer's free-plan "Made in Framer" badge.
+  - The site title and description are set on the project.
+- `tools/mirror_site.py` downloads `/home-option-b` with its scripts, fonts and images into `site-local/`, which git ignores.
+- `tools/serve_local.py` serves it at http://localhost:8080. The root URL redirects to `/home-option-b`. Files the page asks for later are fetched from Framer once and cached, so the copy works offline after the first full visit.
+- Checked in the browser: the page renders, all files load from localhost, the Try a line demo works (Sales email → Generate), and the studio cards, pillars and masking tags show. The site-search index can't be downloaded (403), which this page doesn't use.
+- The local copy is a snapshot: re-publish in Framer and re-run the downloader to pick up changes.
+
 ## Done
 
 ### Phase 0
