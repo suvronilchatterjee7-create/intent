@@ -276,3 +276,13 @@ Once palettes and photos arrive: build 2 or 3 visual directions (colour, type, b
 - Controls: content width, overlap, sage, forest and amber colours, intensity, drift on or off.
 - Re-published (version c43ca2c79) and checked at 1900px.
 - Smooth start and end: the waves now fade in over about 320px at the top of the section and fade out the same way at the bottom, using an eased curve, so they no longer cut off. The fade length can be set with the "Edge fade" control. Re-published (version 7385215ab).
+
+### Vercel deployment (2026-12-01)
+- The previous Vercel project "intent" was deleted with the user's approval. It was created from the GitHub repo, which has no website files, so it served 404s.
+- A new Vercel project "intent" serves the website: https://intent-amber-eight.vercel.app
+  - It is built with `tools/build_vercel.py`: a static copy of `site-local/` plus a `vercel.json` that adds CDN fallback rewrites and serves `.mjs` as JavaScript.
+  - It was deployed with the Vercel CLI from `dist-vercel/` and is not linked to Git, so pushes don't overwrite it.
+- Checked live:
+  - the swarm build runs, and the demo, agent thread and side waves are present, with no console errors;
+  - the CLI's local `.env.local` (Vercel token) is not served (404).
+- `dist-vercel/` and `.vercel/` are git-ignored.

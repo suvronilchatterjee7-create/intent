@@ -13,7 +13,7 @@ Intent is a prompt-writing and data-protection layer that sits between people an
 Type or say a rough idea in English or Hinglish. Intent asks what's missing, adds your company's facts,<br>
 masks anything sensitive, blocks prompt-injection attacks, and hands the AI an expert prompt.
 
-[**Live preview**](https://nice-feature-000490.framer.app) · [**1-minute walkthrough**](media/intent-localhost-walkthrough.mp4) · [**Run it locally**](#run-the-website-locally) · [**Progress log**](PROGRESS.md)
+[**Live site**](https://intent-amber-eight.vercel.app) · [**1-minute walkthrough**](media/intent-localhost-walkthrough.mp4) · [**Run it locally**](#run-the-website-locally) · [**Progress log**](PROGRESS.md)
 
 <br>
 
@@ -158,13 +158,26 @@ Then open <http://localhost:8080>. Both scripts use only the Python standard lib
 - Downloaded files live in `site-local/`, which git ignores.
 - Any asset that wasn't downloaded yet is fetched from Framer's CDN once and cached.
 
+## Deploy to Vercel
+
+The live site at <https://intent-amber-eight.vercel.app> is a static build of the mirrored page:
+
+```powershell
+python tools\mirror_site.py
+python toolsuild_vercel.py
+cd dist-vercel
+npx.cmd vercel deploy --prod
+```
+
+`build_vercel.py` copies `site-local/` into `dist-vercel/` and writes a `vercel.json`. Any Framer asset that wasn't mirrored is fetched from Framer's CDN through a rewrite, and `.mjs` files are served as JavaScript.
+
 ## Repository layout
 
 ```text
 brand/      logo, wordmark and mark
 docs/       README screenshots and the swarm GIF
 media/      walkthrough videos (Framer tour and the 1-minute localhost recording)
-tools/      mirror + local server for the published Framer site
+tools/      mirror, local server and Vercel build for the Framer site
 PROGRESS.md phase-by-phase log of decisions, fixes and checks
 ```
 

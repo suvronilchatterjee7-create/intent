@@ -35,3 +35,7 @@ site-local/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Static build for Vercel (regenerate with tools/build_vercel.py)
+dist-vercel/
+.vercel/
