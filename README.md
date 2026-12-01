@@ -164,7 +164,7 @@ The live site at <https://intent-amber-eight.vercel.app> is a static build of th
 
 ```powershell
 python tools\mirror_site.py
-python toolsuild_vercel.py
+python tools\build_vercel.py
 cd dist-vercel
 npx.cmd vercel deploy --prod
 ```
