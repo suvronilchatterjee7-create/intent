@@ -286,3 +286,7 @@ Once palettes and photos arrive: build 2 or 3 visual directions (colour, type, b
   - the swarm build runs, and the demo, agent thread and side waves are present, with no console errors;
   - the CLI's local `.env.local` (Vercel token) is not served (404).
 - `dist-vercel/` and `.vercel/` are git-ignored.
+- Fix (same day): the site briefly showed 404 again.
+  - Cause: `vercel link` had also connected the project to the GitHub repo, because `dist-vercel/` sits inside it. The next README push auto-deployed the repo (no website files) to production.
+  - Fixed with `vercel git disconnect` and a production redeploy from `dist-vercel/`. Git shows "Not connected", so pushes to GitHub no longer change the live site.
+  - Re-checked: the home page returns 200, the swarm build runs, and `.env.local` is not served.
