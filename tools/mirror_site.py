@@ -8,7 +8,7 @@ import sys
 import urllib.error
 import urllib.parse
 
-from framer_local import PAGES, ROOT, SITE, discover, fetch, local_path_for, rewrite, save_asset
+from framer_local import PAGES, ROOT, SITE, discover, fetch, local_path_for, page_file, rewrite, save_asset
 
 
 def main() -> int:
@@ -17,7 +17,7 @@ def main() -> int:
 
     for page in PAGES:
         html = fetch(SITE + page).decode("utf-8", errors="replace")
-        (ROOT / (page.strip("/") + ".html")).write_text(rewrite(html), encoding="utf-8")
+        page_file(page).write_text(rewrite(html), encoding="utf-8")
         queue += sorted(discover(SITE + page, html))
         print(f"page  {page}")
 

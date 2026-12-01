@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import Path
 
 SITE = "https://nice-feature-000490.framer.app"
-PAGES = ["/home-option-b"]          # pages to copy; the first one is the local home page
+PAGES = ["/"]                       # pages to copy ("/" is the Option B home page)
 ASSET_HOSTS = ["framerusercontent.com", "fonts.gstatic.com"]
 ROOT = Path(__file__).resolve().parent.parent / "site-local"
 EXT_DIR = ROOT / "_ext"
@@ -15,6 +15,12 @@ USER_AGENT = "Mozilla/5.0 (intent-local-mirror)"
 
 _ASSET_RE = re.compile(r"https://(?:%s)/[^\s\"'`<>()\\,]+" % "|".join(re.escape(h) for h in ASSET_HOSTS))
 _REL_IMPORT_RE = re.compile(r"""["'](\.{1,2}/[^"'\s]+?\.m?js)["']""")
+
+
+def page_file(page: str) -> Path:
+    """Local HTML file for a site path: "/" -> index.html, "/about" -> about.html."""
+    name = page.strip("/")
+    return ROOT / (name + ".html" if name else "index.html")
 
 
 def fetch(url: str) -> bytes:

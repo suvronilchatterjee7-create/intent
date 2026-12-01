@@ -109,8 +109,66 @@
 - Checked in the browser: the page renders, all files load from localhost, the Try a line demo works (Sales email → Generate), and the studio cards, pillars and masking tags show. The site-search index can't be downloaded (403), which this page doesn't use.
 - The local copy is a snapshot: re-publish in Framer and re-run the downloader to pick up changes.
 
+### Deployed-site fixes: string, working buttons, motion (2026-12-01)
+- **Flowing string:** on screens wider than 1200px, the fixed-shape SVG was scaled up and cropped, so the left part of the line fell below the hero. The FlowingString curve is now computed from the hero's real size (ResizeObserver), so it spans the full width at any size. Checked at 1280px and 1920px.
+- **Home page:** Option B is now `/`, so the logo link works. Option A moved to `/home-option-a`; Option C stays at `/home-option-c`.
+- **Every button and link now works:**
+  - Navigation (How it works, Security, Roadmap, Early access, Try it), the hero buttons and the footer links smooth-scroll to section anchors (`#demo`, `#how-it-works`, `#features`, `#security`, `#roadmap`, `#early-access`), landing just below the sticky nav.
+  - A nav link style has a hover state.
+  - The studio card's Send button scrolls to the demo.
+  - "Read the security details" opens a pop-up explaining the detectors, the three-layer firewall and private mode, with a close button and a click-outside-to-close backdrop. The DeBERTa figures are labelled as the model card's, not Intent's.
+- **New Roadmap section (Now / Next / Then / Later):** content taken from the brief's real status.
+- **Live demo (`TryALine.tsx` code component):** replaces the Framer variant demo.
+  - The request box is editable; the three samples fill it.
+  - The model choice is remembered (Gemini, Claude, ChatGPT or Local; Local says the prompt stays on your machine).
+  - The microphone uses the browser's free speech recognition (en-IN) in Chrome and Edge, with a fallback message elsewhere.
+  - Ctrl+Enter generates. A live run ticks through Clarify → Enrich → Shield → Deliver, then the prompt types itself out.
+  - Detection runs in the browser with the real rules: Aadhaar (Verhoeff), PAN format, cards (Luhn), UPI IDs and emails. Names are only detected in the samples.
+  - The pattern-rule firewall blocks instruction-override attempts.
+  - The score is still "__/100 in the live version".
+- **Early access:** now a real form, with an email input (required, type=email) and a submit-button component with Sending, Success and Error states. **No destination is set yet**, so submissions have nowhere to go until you choose one.
+- **Motion:**
+  - Parallax at about 0.88× on the hero text; off on phone. (The 0.92× parallax on the pillar visuals was removed on 2026-12-01: on the live desktop site it pushed each card down over the next pillar's text.)
+  - Staggered scroll-in on the problem statements, extras, security cards, roadmap cards and studio steps.
+  - The pillar visuals slide in from alternating sides; the early-access card scales in.
+  - Cards lift on hover.
+- Re-published to the hidden link (latest version ac1f75466) and checked live:
+  - the string fits and moves;
+  - all anchors exist and every link scrolls to the right section;
+  - the demo works (samples, model choice, typed text with masking, injection blocked);
+  - the pop-up opens and closes;
+  - the parallax is active.
+- Local tools updated for the new `/` home page. Re-mirrored and checked on localhost at desktop and phone widths.
+
 ## Done
 
+
+### Hero swarm build (2026-12-01)
+The hero is now built live by a swarm of named cursors, adapted from the Swarm Rebuild spec but scoped to the hero only.
+- **Where:** Framer code file `HeroSwarm.tsx`, instance "Hero swarm (cursor build)" (sdprP6v72) inside the Hero section. Nothing outside the hero is scanned or hidden. The nav stays visible and usable.
+- **On load:**
+  - A forest-green (#0B3D2E) scan screen shows the Intent mark in a pulsing glass tile.
+  - 14 cursors (8 under 640px) orbit it in three flocks for 1.9s.
+  - The scan screen is server-rendered, so the hero never flashes before it.
+- **Build:**
+  - The hero's 26 layers (boxes, media, text) are hidden without moving the layout.
+  - Agents (Ada, Bo, Cyd…) fly to each layer and draw a selection frame with handles and a size label, then fill it and type the text with a caret.
+  - Rulers, a red build line and dotted guides show while they work. The toolbar shows progress, speed (1×/2×/4×) and skip (×).
+  - Esc also skips.
+- **Hero-only changes to the spec:**
+  - Layers already on screen below the build line finish after 1.2s of idle.
+  - Any click, tap, key or focus inside the hero finishes the build at once, so the live demo is never half-built while in use.
+  - There is no Tour button; the toolbar shows Replay once done.
+- **After the build:** cursors trail the mouse and ring around it while it rests, but only inside the hero. Once the hero is mostly scrolled past (or × is pressed), they fly off the side edges. The swarm, toolbar and styles are then removed for good; no cursor appears anywhere else on the site.
+- **Reduced motion:** with `prefers-reduced-motion`, nothing runs and the hero shows as normal.
+- Re-published to the hidden link (version b23f204f2). Checked live:
+  - scan, then build, then done ("Rebuilt 26 layers");
+  - the mouse ring;
+  - the exit and full cleanup (no `sr-` nodes or hidden text left);
+  - phone at 375px;
+  - the demo still masks PAN after an interrupted build;
+  - no console errors.
+- The local copy (`site-local/`) was re-mirrored.
 ### Phase 0
 - Repository at `Documents\intent` with `README.md`, `.gitignore` and this file. Git initialised.
 - Framer connector checked. New Framer project "Intent": https://framer.com/projects/D9ataMpNpt0r4GHgS7aV
@@ -161,6 +219,8 @@ Proposed for Intent (restrained): a pinned "Prompt studio" scroll story that rep
 
 ## Open questions
 
+- Where should early-access sign-ups go? Framer's free plan allows one email recipient, or a webhook.
+
 - Does the Ember restyle work? Keep the animated hero background, or switch to a calmer still gradient?
 - Pictures: desk photos (or OK for free stock), logo, plain AI names or brand marks.
 - Firewall rule-based layer: the proposal is a fast, conservative pre-filter that blocks only obvious attacks (confirm before Phase 5).
@@ -168,3 +228,51 @@ Proposed for Intent (restrained): a pinned "Prompt studio" scroll story that rep
 ## Next step
 
 Once palettes and photos arrive: build 2 or 3 visual directions (colour, type, buttons, cards), apply the chosen one to Option B, write the full copy, and add a phone menu drawer. Option A and Option C pages stay until you agree to delete them.
+
+### Pillar alignment fix (2026-12-01)
+- On the live desktop site, the "Company context" and "Data shield" rows looked misaligned: the parallax on the pillar cards shifted each card down over the next row's text.
+- Removed the parallax from the three pillar cards on every breakpoint. They keep their slide-in from alternating sides.
+- Re-published (version 3c72a582b). Checked at 1440px at three scroll positions: each text column and its card now share the same vertical centre.
+
+### "How it works" card types like an agent (2026-12-01)
+- The studio card's message bar is now a live conversation, made with a new code component, `AgentThread.tsx` (instance "Agent thread (typed)" inside the Prompt studio card component, with one step per variant).
+- Each step adds its new lines one letter at a time, with a single blinking text caret. There are no cursors or swarm.
+  1. You type the rough request.
+  2. Intent types its question ("Which industry is the client in?"), then you type the answer.
+  3. Intent types the company fact it added.
+  4. Intent types the masking line.
+  5. Intent types the expert prompt, then the clean-answer line.
+- Your lines are in mono and Intent's are in labelled bubbles: Intent asks, Company context, Data shield, Expert prompt, Clean answer.
+- Typing only plays going forward. Scrolling back up shows earlier steps instantly, and if you skip ahead, the steps in between appear at once.
+- Space for untyped text is reserved, so nothing jumps.
+- When the thread is longer than the card, the oldest lines slide up under a soft fade, so the header stays visible.
+- With reduced motion the text shows at once.
+- The old static input line, chips and prompt block are hidden, not deleted.
+- Re-published (version c36839f89). Checked live at 1440px (steps 1, 2 and 5) and at 375px (step 2): letters type one by one, there is exactly one caret on the page, and there are no console errors.
+
+### Localhost walkthrough video (2026-12-01)
+- `media/intent-localhost-walkthrough.mp4`: 60s, 1440×900, recorded from the local copy at http://localhost:8080 in a clean Chrome window (temporary profile, no extensions).
+- Shows:
+  - the loading/scan screen with the cursor swarm, the toolbar switched to 2×, and the hero being built;
+  - the mouse trail and ring;
+  - the live demo: Refund with PAN, masked, and an injection attempt, blocked;
+  - the five "How it works" steps typing in the agent thread;
+  - the pillars;
+  - the security section and its pop-up;
+  - the roadmap;
+  - early access, with an example email typed but not submitted.
+- The page area was captured with ffmpeg gdigrab and the tour driven by a script (DevTools for scrolling, real mouse moves and clicks). The 64s raw take was trimmed to start on the scan screen and sped up about 1.07× to fit 60s, with a short fade-out at the end.
+
+### Side waves in "How it works" (2026-12-01)
+- Based on the user's reference image: layered, wavy colour bands grow in from the left and right edges and fade into the page.
+  - Left: pale sage to deep forest, warming to amber further down the section.
+  - Right: amber at the top, cooling to green.
+  - Thin light lines separate the bands.
+- New code component `SideWaves.tsx`, instance "Side waves (wide screens)" (ePBS4A90v), placed only in the How it works section. The section content was raised to zIndex 1 so it sits above.
+- Behaviour:
+  - The bands drift slowly (about 30fps, only while the section is on screen).
+  - Off for reduced motion.
+  - Only drawn when each side margin is at least 150px (wide desktop screens); hidden on the tablet and phone breakpoints.
+- Controls: content width, overlap, sage, forest and amber colours, intensity, drift on or off.
+- Re-published (version c43ca2c79) and checked at 1900px.
+- Smooth start and end: the waves now fade in over about 320px at the top of the section and fade out the same way at the bottom, using an eased curve, so they no longer cut off. The fade length can be set with the "Edge fade" control. Re-published (version 7385215ab).
