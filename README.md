@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="brand/intent-logo.png" alt="Intent" width="260">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/intent-logo-dark.png">
+  <img src="brand/intent-logo.png" alt="Intent" width="260">
+</picture>
 
 ### Speak · Shape · Secure
 
