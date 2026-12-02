@@ -290,3 +290,54 @@ Once palettes and photos arrive: build 2 or 3 visual directions (colour, type, b
   - Cause: `vercel link` had also connected the project to the GitHub repo, because `dist-vercel/` sits inside it. The next README push auto-deployed the repo (no website files) to production.
   - Fixed with `vercel git disconnect` and a production redeploy from `dist-vercel/`. Git shows "Not connected", so pushes to GitHub no longer change the live site.
   - Re-checked: the home page returns 200, the swarm build runs, and `.env.local` is not served.
+
+### Intent Studio: the real engine on the website (2026-12-01, in progress)
+Plan, by phase:
+1. Engine web API
+2. Studio panel
+3. Host the engine online
+4. Connect and deploy
+5. Test and document
+
+- **Phase 1, done:** `web_api.py`, a new file in the engine repo (`Documents\intent-engine`, from SoAkeD1/intent). It uses only the standard library and calls the same `pipeline.run` as the CLI and desktop app.
+  - `GET /api/health`
+  - `POST /api/improve`, which returns `needs_answers`, `done` or `blocked`.
+  - Protections: a CORS allow-list, a per-IP rate limit (12 per 5 min), a 1,500-character cap, one run at a time, and request text is never logged. The vault of real values never leaves the server; the restored prompt goes only back to the person who sent it.
+  - Tested: questions; answers (score 35 to 91, name masked); attack blocked; too-long input refused; foreign origin 403; rate limit 429.
+- **Phase 2, done:** code component `IntentStudio.tsx` in a new home-page section "Studio" (`#studio`), placed after How it works. The nav "Try it" button now goes to `#studio`.
+  - The panel has: engine status, a textarea with examples, a target choice (Claude, ChatGPT, Gemini, Coding agent, Local model), a progress stepper, question inputs, firewall/masking/knowledge chips, before/after score bars, the typed-out prompt with masked and with-your-values views, Copy, and clear offline or blocked messages.
+  - Verified end to end in headless Chrome on the localhost copy: questions, then answers, then the prompt (score 35 to 69).
+- **Finding:** browsers block a public https site from calling an engine on the visitor's own PC (127.0.0.1). Chrome's local-network rule needs a permission prompt, and the Claude browser pane refuses outright. So the public site needs the engine hosted online.
+- **Phase 3, waiting on a decision:** a Hugging Face Space (free, always on, Gemini key as a secret) or this laptop plus a tunnel.
+- Published to the hidden Framer link (9bb55de90). Deployed to Vercel on 2026-12-01 together with the install section (below). On the public site it shows "Engine offline" until Phase 3; it works on the localhost copy while the engine runs on this laptop.
+- Removed the footer note under the Studio ("This runs the real Intent engine…").
+
+### Install section: `npx skills add SoAkeD1/intent` (2026-12-01)
+- **What:** a new home-page section "Install skill" (`#install`), placed right after the Studio. It shows the one-line install of the `/intent` agent skill from the engine repo's README.
+- **Built as:** code component `InstallSkill.tsx`.
+  - A blue-to-amber gradient card (the user's reference colours) with deep-ink text, a dot grid and soft glows.
+  - A frosted terminal that types the command when scrolled into view, then shows the real `npx skills add` output lines.
+  - A Copy command button, three steps (paste → restart your agent → type `/intent`), and "Works with" chips.
+  - First version used the dark green of the Security section; changed to the pastel gradient at the user's request.
+- **Hover effect** (mouse and trackpad only):
+  - Over the command the cursor becomes a ring that follows smoothly, and a dashed amber line points from it to a side popup.
+  - The popup explains the skill in three boxes: catches hidden instructions, masks personal data, writes model-ready prompts.
+  - It opens below the cursor so the command stays visible, and flips left near the right edge.
+  - Touch screens get a "What does /intent do?" toggle instead.
+- **Footer:** the first-use footnote was removed. Its height was kept as empty space so the popup keeps its position.
+- **Checks:** desktop, tablet and phone screenshots; a real mouse hover and Copy on the Framer link and on Vercel.
+- The skill itself is installed in this repo for Claude Code: `.claude/skills/intent/SKILL.md`, pinned in `skills-lock.json`.
+
+### Voice to prompt in the Studio (2026-12-02)
+- **Speak instead:** a button under the textarea.
+  - While recording: a live waveform and a timer (30 s max).
+  - Stop & improve sends the audio to the engine's local Whisper (`openai/whisper-base` on the RTX 5060). The text is typed into the box and the improvement runs on its own.
+  - A "From your voice · Ns" tag shows the result came from voice.
+- **Spoken answers:** each clarifying question has its own mic. Use answer fills only that box and doesn't continue, so the person can edit first.
+- **Engine side:** `POST /api/transcribe` in `web_api.py`.
+  - The browser converts the recording to 16 kHz mono PCM; the server runs Whisper.
+  - Same protections as `/api/improve`: allow-list, rate limit, size cap, one run at a time. Audio is never stored or logged.
+- **Tested:**
+  - A 5 s spoken clip transcribed word for word in about 1 s.
+  - Headless Chrome with a fake microphone on the localhost copy: record, transcript, then Intent's questions. Speaking into a question box filled only that box.
+- Deployed to Vercel (the engine is still offline there until Phase 3).

@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "intent": {
+      "source": "SoAkeD1/intent",
+      "commit": "5b5a66708bdda197a81390426f768f2dd9c82085",
+      "sourceType": "github",
+      "skillPath": "skills/intent/SKILL.md",
+      "computedHash": "86d2fe69b60ef3ecad45de3d2afe95aa267e15cd0a4152e2a1936e8bdf9cdbc6"
+    }
+  }
+}
