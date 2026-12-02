@@ -341,3 +341,11 @@ Plan, by phase:
   - A 5 s spoken clip transcribed word for word in about 1 s.
   - Headless Chrome with a fake microphone on the localhost copy: record, transcript, then Intent's questions. Speaking into a question box filled only that box.
 - Deployed to Vercel (the engine is still offline there until Phase 3).
+
+### Intent CLI installer, setup guide and README rewrite (2026-12-02)
+- **One-step installer:** `tools/install-intent-cli.ps1`. It installs Python 3.11 and Git if missing, clones SoAkeD1/intent, creates a venv outside OneDrive, picks CUDA 12.8 or CPU PyTorch, and installs requirements (plus the real `transformers`). It installs Ollama and pulls a model sized to the GPU (with retries), warms the Hugging Face models, builds the knowledge index, runs the tests and sets `INTENT_HOME`.
+  - Tested end to end into a fresh folder: 8/8 steps, CUDA available, `qwen2.5:7b`, 11 passed. A smoke test blocked an attack and masked data. The test folders were deleted afterwards.
+  - Fix found while testing: the mask example in the guide now uses the longer sentence that reliably shows `<PAN_1>` (the short one let the name model tag the PAN as an organisation).
+- **Guide:** `docs/INTENT_CLI_SETUP.md`, covering the one-step command, options, what to try, extras, manual steps, troubleshooting and how to uninstall.
+- **README rewrite:** a "What's new" section, a full page tour in site order, new screenshots of the Studio result, voice, spoken answers, the install section and its hover popup (captured from the running local copy), how the Studio connects to the engine and why the demo runs on localhost, measured numbers instead of "planned", and the updated stack and roadmap.
+- **Found:** the Studio example "refund mail for Rahul Mehta, PAN ABCDE1234F…" uses an invalid PAN (4th letter D is not a holder type), so the engine correctly leaves it unmasked. The example should use a valid test PAN such as ABCPE1234F.
