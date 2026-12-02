@@ -144,6 +144,18 @@ The live score shows `__/100` until the real scorer exists, and no accuracy or s
 
 ---
 
+## Install the Intent CLI (one step)
+
+The engine behind Intent (firewall, masking, prompt writer, voice) is Team Havoc's [SoAkeD1/intent](https://github.com/SoAkeD1/intent). To install it on any Windows PC, open PowerShell and paste:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/suvronilchatterjee7-create/intent/main/tools/install-intent-cli.ps1)))
+```
+
+It installs Python 3.11, Git, the engine, the right PyTorch for your GPU or CPU, Ollama with a local model and the safety models, then runs the tests. The full guide, with options, manual steps and troubleshooting, is in **[docs/INTENT_CLI_SETUP.md](docs/INTENT_CLI_SETUP.md)**.
+
+To add Intent to an AI agent (Claude Code, Codex, Cursor): `npx skills add SoAkeD1/intent`.
+
 ## Run the website locally
 
 The site is designed in Framer. A hidden test copy is published at <https://nice-feature-000490.framer.app> (served with `X-Robots-Tag: noindex`). To run a local copy:
@@ -175,9 +187,9 @@ npx.cmd vercel deploy --prod
 
 ```text
 brand/      logo, wordmark and mark
-docs/       README screenshots and the swarm GIF
+docs/       README screenshots, the swarm GIF and the Intent CLI setup guide
 media/      walkthrough videos (Framer tour and the 1-minute localhost recording)
-tools/      mirror, local server and Vercel build for the Framer site
+tools/      mirror, local server and Vercel build for the Framer site; one-step Intent CLI installer
 PROGRESS.md phase-by-phase log of decisions, fixes and checks
 ```
 
